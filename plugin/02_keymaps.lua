@@ -145,6 +145,22 @@ do
   lsp_map('r', '<Cmd>lua vim.lsp.buf.rename()<CR>', 'Rename')
   lsp_map('R', '<Cmd>lua vim.lsp.buf.references()<CR>', 'References')
   lsp_map('s', '<Cmd>lua vim.lsp.buf.definition()<CR>', 'Source definition')
+  lsp_map('t', function()
+    local bufnr = vim.api.nvim_get_current_buf()
+    local on = vim.lsp.inlay_hint.is_enabled { bufnr = bufnr }
+    vim.lsp.inlay_hint.enable(not on, { bufnr = bufnr })
+  end, 'Inlay hints')
+  lsp_map('c', '<Cmd>lua vim.lsp.buf.outgoing_calls()<CR>', 'Callees')
+  lsp_map('C', '<Cmd>lua vim.lsp.buf.incoming_calls()<CR>', 'Callers')
+  lsp_map('S', '<Cmd>lua vim.lsp.buf.signature_help()<CR>', 'Signature help')
+  lsp_map('W', function()
+    local ok, fzf = pcall(require, 'fzf-lua')
+    if ok then
+      fzf.lsp_live_workspace_symbols()
+    else
+      vim.lsp.buf.workspace_symbol()
+    end
+  end, 'Workspace symbols')
 end
 
 -- ==========================================================================
