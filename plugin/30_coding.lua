@@ -125,6 +125,7 @@ require('mason').setup {
 local servers = {}
 for _, name in ipairs {
   'bashls',
+  'clangd',
   'lua_ls',
   'marksman',
   'oxlint',
