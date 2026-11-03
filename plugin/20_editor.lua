@@ -19,6 +19,11 @@ Config.new_autocmd('FileType', nil, function()
   vim.cmd 'setlocal formatoptions-=c formatoptions-=o'
 end, 'Disable comment auto-wrap')
 
+-- C: K opens the man page for the word under the cursor. Requires man-pages.
+Config.new_autocmd('FileType', { 'c', 'cpp' }, function(args)
+  vim.bo[args.buf].keywordprg = ':Man'
+end, 'C: man page on K')
+
 -- 1. Mini editing tools ----------------------------------------------------
 later(function()
   require('mini.pairs').setup { modes = { command = true } }
