@@ -29,10 +29,11 @@
 
 local now_if_args, _ = Config.now_if_args, Config.later
 
--- Custom fenced-code aliases: ```manim blocks |just python
+-- Custom fenced-code aliases: ```manim and ```pyodide blocks are just python
 vim.treesitter.language.register('python', 'manim')
+vim.treesitter.language.register('python', 'pyodide')
 -- Legacy vim-syntax fallback (e.g. when treesitter is off).
-vim.g.markdown_fenced_languages = { 'manim=python' }
+vim.g.markdown_fenced_languages = { 'manim=python', 'pyodide=python' }
 
 -- 1. Treesitter ==============================================================
 now_if_args(function()
