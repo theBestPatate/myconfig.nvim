@@ -14,7 +14,9 @@
 
 Your config comes with `lua_ls` (Lua), `tinymist` (Typst), `marksman` (Markdown),
 `vtsls` (TypeScript), `ruff` (Python), `rust_analyzer` (Rust), `bashls` (Bash),
-`ty` (Ty), `superhtml` (HTML), `oxlint` (JS/TS linting), and more — all auto-installed by Mason.
+`clangd` (C/C++), `ty` (Ty), `superhtml` (HTML), `oxlint` (JS/TS linting), and more.
+Mason installs everything except `clangd`, `rust_analyzer` and `ty`, which come from the
+system toolchain (clangd lives in `/usr/lib/llvm/<ver>/bin`).
 
 ### `<Leader>lh` — Hover
 
@@ -93,7 +95,8 @@ to browse, `<CR>` to select.
 ## 3. Autoformatting — conform.nvim
 
 Formatting runs automatically on save. Conform uses the configured formatters
-per filetype: `lua_ls` (Lua, via LSP fallback), `black` + `isort` (Python), `prettierd` (web).
+per filetype: `lua_ls` (Lua, via LSP fallback), `ruff_format` + `ruff_organize_imports`
+(Python), `prettierd` (web), `rustfmt` (Rust). C/C++ are deliberately absent because I work on old repos that don't enforce them.
 
 ### `<Leader>tf` / `<Leader>tF` — Toggle Formatting
 
