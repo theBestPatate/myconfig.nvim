@@ -194,6 +194,26 @@ Each file in `demos/` is a self-contained tutorial. Open it in Neovim and follow
 | `demos/coding.md` | LSP, completion, conform, codediff |
 | `demos/git.md` | mini.diff |
 
+### Recorded
+
+Every demo you see in those pages is generated from the page itself. Each
+section carries a `<!--DEMO ... -->` block of steps; `demos/record.py` parses the
+blocks, drives Neovim in tmux, records with asciinema, builds the GIF with agg,
+and asserts the block's `expect` strings against the cast before writing the
+image line back into the page.
+
+```bash
+./demos/record.py                 # every block, then the GIFs
+./demos/record.py coding          # one page
+./demos/record.py --only rename   # one demo
+./demos/record.py --check         # verify existing casts, record nothing
+```
+
+Recording happens inside `bwrap`: the config is bound at `$HOME/.config/nvim`,
+plugins come from a throwaway `XDG_DATA_HOME`, and any repo a demo needs is
+cloned into a fresh `/tmp` tree, so no real path, host name or project name of
+mine can end up in a frame.
+
 ---
 
 ## Maintenance

@@ -34,6 +34,11 @@ def farewell(name):
     print(f"Goodbye, {name}!")
 ```
 
+> **Sample buffer**: `demos/examples/tobjects.py` holds one of each structure below
+> (functions, classes, conditionals, loops, blocks, calls, quotes, brackets), so you
+> can follow along without inventing code. `demos/examples/native.txt` has the
+> plain-text cases and `demos/examples/lua_objects.lua` the Lua ones.
+
 > Tip: to reset after experimenting, just undo with `u`.
 
 Exercises:
@@ -43,6 +48,23 @@ Exercises:
 - Put cursor on `farewell`.
     - Press `daf` -> delete the entire function.
     - Press `cif` on `farewell` -> replace just the body, leaving `def farewell(name):` intact.
+
+<!--DEMO
+{
+  "name": "to/af-if",
+  "file": "demos/examples/tobjects.py",
+  "steps": [
+    {"keys": "/def greet<CR>", "pause": 1.2},
+    {"keys": "vaf", "pause": 1.8},
+    {"keys": "<Esc>", "pause": 0.6},
+    {"keys": "/def farewell<CR>", "pause": 1.2},
+    {"keys": "vif", "pause": 1.8},
+    {"keys": "<Esc>", "pause": 0.6}
+  ],
+  "expect": ["def greet", "def farewell"]
+}
+-->
+![to/af-if](media/to-af-if.gif)
 
 ---
 
@@ -74,6 +96,22 @@ Exercises:
     - Press `vic` -> selects everything inside `Dog` (the method, not the `class` line).
     - Press `yac` on `Animal` -> yank the whole class so you can paste a copy.
 
+<!--DEMO
+{
+  "name": "to/ac-ic",
+  "file": "demos/examples/tobjects.py",
+  "steps": [
+    {"keys": "/class Dog<CR>", "pause": 1.2},
+    {"keys": "vac", "pause": 1.8},
+    {"keys": "<Esc>", "pause": 0.6},
+    {"keys": "vic", "pause": 1.8},
+    {"keys": "<Esc>", "pause": 0.6}
+  ],
+  "expect": ["class Dog", "def speak"]
+}
+-->
+![to/ac-ic](media/to-ac-ic.gif)
+
 ---
 
 ### Conditionals  `ai` / `ii`
@@ -100,6 +138,23 @@ Exercises:
 - Cursor on `if score >= 90:`. Press `vii` -> selects the two lines inside that branch.
 - Press `vai` -> selects the entire if/elif/else chain.
 - Press `dii` -> delete the body of the branch your cursor is in, keep the condition.
+
+<!--DEMO
+{
+  "name": "to/ai-ii",
+  "file": "demos/examples/tobjects.py",
+  "steps": [
+    {"keys": "/def categorize<CR>", "pause": 1.2},
+    {"keys": "/if score<CR>", "pause": 1.2},
+    {"keys": "vii", "pause": 1.8},
+    {"keys": "<Esc>", "pause": 0.6},
+    {"keys": "vai", "pause": 1.8},
+    {"keys": "<Esc>", "pause": 0.6}
+  ],
+  "expect": ["def categorize"]
+}
+-->
+![to/ai-ii](media/to-ai-ii.gif)
 
 ---
 
@@ -132,6 +187,23 @@ Exercises:
 - Press `dal` on the `while` loop -> deletes the entire loop.
 - Press `>il` on the `for` loop -> indent the loop body one level.
 
+<!--DEMO
+{
+  "name": "to/al-il",
+  "file": "demos/examples/tobjects.py",
+  "steps": [
+    {"keys": "/def process_items<CR>", "pause": 1.2},
+    {"keys": "/for item<CR>", "pause": 1.2},
+    {"keys": "vil", "pause": 1.8},
+    {"keys": "<Esc>", "pause": 0.6},
+    {"keys": "val", "pause": 1.8},
+    {"keys": "<Esc>", "pause": 0.6}
+  ],
+  "expect": ["def process_items"]
+}
+-->
+![to/al-il](media/to-al-il.gif)
+
 ---
 
 ### Blocks  `ab` / `ib`
@@ -160,6 +232,23 @@ Exercises:
 - Cursor inside the `try` block. Press `dib` -> delete contents of just the `try`.
 - Press `yab` on the `finally` block -> yank the entire block.
 
+<!--DEMO
+{
+  "name": "to/ab-ib",
+  "file": "demos/examples/tobjects.py",
+  "steps": [
+    {"keys": "/def heavy_task<CR>", "pause": 1.2},
+    {"keys": "/with open<CR>", "pause": 1.2},
+    {"keys": "vib", "pause": 1.8},
+    {"keys": "<Esc>", "pause": 0.6},
+    {"keys": "vab", "pause": 1.8},
+    {"keys": "<Esc>", "pause": 0.6}
+  ],
+  "expect": ["def heavy_task"]
+}
+-->
+![to/ab-ib](media/to-ab-ib.gif)
+
 ---
 
 ### Calls  `aC` / `iC`
@@ -181,6 +270,22 @@ Exercises:
 - Press `vaC` -> selects the whole `filter(...)` call.
 - Press `ciC` on `repr(output)` -> change the argument to something else.
 - Press `daC` on `len(raw_data)` inside `max(...)` -> removes that argument.
+
+<!--DEMO
+{
+  "name": "to/aC-iC",
+  "file": "demos/examples/tobjects.py",
+  "steps": [
+    {"keys": "/filter<CR>", "pause": 1.2},
+    {"keys": "viC", "pause": 1.8},
+    {"keys": "<Esc>", "pause": 0.6},
+    {"keys": "vaC", "pause": 1.8},
+    {"keys": "<Esc>", "pause": 0.6}
+  ],
+  "expect": ["filter"]
+}
+-->
+![to/aC-iC](media/to-aC-iC.gif)
 
 ---
 
@@ -226,6 +331,21 @@ Exercises -> put cursor at the very start of `helper_one`:
 - `yaf` -> yank the whole function, then `p` to paste a copy somewhere.
 - `daf` -> delete the whole function.
 - `gqaf` -> format the function body (respects `formatexpr`/`formatprg`; see `:help gq`).
+
+<!--DEMO
+{
+  "name": "to/operators",
+  "file": "demos/examples/tobjects.py",
+  "steps": [
+    {"keys": "/def helper_one<CR>", "pause": 1.2},
+    {"keys": ">af", "pause": 1.8},
+    {"keys": "<af", "pause": 1.8},
+    {"keys": "=af", "pause": 1.8}
+  ],
+  "expect": ["def helper_one"]
+}
+-->
+![to/operators](media/to-operators.gif)
 
 ---
 
@@ -273,6 +393,26 @@ Exercises:
 - `daf` on `internal_helper` -> deletes the entire function.
 - `vii` on the first `if` inside `internal_helper` -> selects the inner condition.
 - `val` on the `for` loop -> selects the entire loop.
+
+<!--DEMO
+{
+  "name": "to/lua",
+  "file": "demos/examples/lua_objects.lua",
+  "steps": [
+    {"keys": "/M.setup<CR>", "pause": 1.2},
+    {"keys": "vaf", "pause": 1.8},
+    {"keys": "<Esc>", "pause": 0.6},
+    {"keys": "/internal_helper<CR>", "pause": 1.2},
+    {"keys": "vii", "pause": 1.8},
+    {"keys": "<Esc>", "pause": 0.6},
+    {"keys": "/^for<CR>", "pause": 1.2},
+    {"keys": "val", "pause": 1.8},
+    {"keys": "<Esc>", "pause": 0.6}
+  ],
+  "expect": ["internal_helper"]
+}
+-->
+![to/lua](media/to-lua.gif)
 
 ---
 
@@ -330,6 +470,22 @@ Exercises:
 - Cursor on `"weird"`. Press `viW` -> selects `"weird"` (quotes included, no whitespace).
 - Press `ciW` -> change the whole quoted token.
 
+<!--DEMO
+{
+  "name": "to/words",
+  "file": "demos/examples/native.txt",
+  "steps": [
+    {"keys": "/is_a<CR>", "pause": 1.2},
+    {"keys": "viw", "pause": 1.6},
+    {"keys": "<Esc>", "pause": 0.5},
+    {"keys": "vaw", "pause": 1.6},
+    {"keys": "<Esc>", "pause": 0.5}
+  ],
+  "expect": ["is_a"]
+}
+-->
+![to/words](media/to-words.gif)
+
 ### Sentences  `as` / `is`
 
 ```txt
@@ -340,11 +496,41 @@ Exercises:
 - Cursor anywhere in the first sentence. `vis` -> selects "First sentence."
 - `das` -> deletes the entire sentence including trailing space.
 
+<!--DEMO
+{
+  "name": "to/sentences",
+  "file": "demos/examples/native.txt",
+  "steps": [
+    {"keys": "/First sentence<CR>", "pause": 1.2},
+    {"keys": "vis", "pause": 1.8},
+    {"keys": "<Esc>", "pause": 0.6}
+  ],
+  "expect": ["First sentence"]
+}
+-->
+![to/sentences](media/to-sentences.gif)
+
 ### Paragraphs  `ap` / `ip`
 
 Paragraphs are delimited by blank lines. `ip` is the content between blanks; `ap` includes the trailing blank line.
 
 As a matter of fact you can use this section.
+
+<!--DEMO
+{
+  "name": "to/paragraphs",
+  "file": "demos/examples/native.txt",
+  "steps": [
+    {"keys": "/Paragraph one<CR>", "pause": 1.2},
+    {"keys": "vip", "pause": 1.6},
+    {"keys": "<Esc>", "pause": 0.5},
+    {"keys": "vap", "pause": 1.6},
+    {"keys": "<Esc>", "pause": 0.5}
+  ],
+  "expect": ["Paragraph one"]
+}
+-->
+![to/paragraphs](media/to-paragraphs.gif)
 
 ### Quotes  `a"` / `i"`  and  `a'` / `i'`
 
@@ -361,6 +547,22 @@ Exercises:
 - `ci"` -> change the contents of the string.
 - Cursor inside the single-quoted string. `vi'` -> selects `/usr/local/bin`.
 
+<!--DEMO
+{
+  "name": "to/quotes",
+  "file": "demos/examples/native.txt",
+  "steps": [
+    {"keys": "/hello world<CR>", "pause": 1.2},
+    {"keys": "vi\"", "pause": 1.6},
+    {"keys": "<Esc>", "pause": 0.5},
+    {"keys": "va\"", "pause": 1.6},
+    {"keys": "<Esc>", "pause": 0.5}
+  ],
+  "expect": ["hello world"]
+}
+-->
+![to/quotes](media/to-quotes.gif)
+
 ### Brackets  `a)` / `i)`  ( `a]`, `a}`, `a>`, `a"`, `a'` ...)
 
 Works for `()`, `[]`, `{}`, `<>`, `""`, `''`, backticks. `i` = inside, `a` = including the delimiters.
@@ -375,6 +577,25 @@ Exercises:
 - `va)` -> selects `(nested + 1)` with parens.
 - Cursor inside `[1, 2, "three"]`. `vi]` -> selects contents. `da]` -> deletes the whole list.
 - Cursor on the `{` brace. `va}` -> selects the whole dict literal.
+
+<!--DEMO
+{
+  "name": "to/brackets",
+  "file": "demos/examples/tobjects.py",
+  "steps": [
+    {"keys": "/nested + 1<CR>", "pause": 1.2},
+    {"keys": "vi)", "pause": 1.6},
+    {"keys": "<Esc>", "pause": 0.5},
+    {"keys": "va)", "pause": 1.6},
+    {"keys": "<Esc>", "pause": 0.5},
+    {"keys": "/three<CR>", "pause": 1.2},
+    {"keys": "vi]", "pause": 1.6},
+    {"keys": "<Esc>", "pause": 0.5}
+  ],
+  "expect": ["nested + 1"]
+}
+-->
+![to/brackets](media/to-brackets.gif)
 
 ### Tag blocks  `at` / `it`  (HTML/XML/JSX/etc.)
 
@@ -394,5 +615,21 @@ Exercises:
 > **When to use which:** Treesitter objects (`af`/`if`, `ac`/`ic`, etc.) understand
 > language structure. Native objects (`aw`/`iw`, `a"`/`i"`, `ap`/`ip`) work everywhere,
 > on any filetype. 
+
+<!--DEMO
+{
+  "name": "to/tag-blocks",
+  "file": "demos/examples/sample.html",
+  "steps": [
+    {"keys": "/First paragraph<CR>", "pause": 1.2},
+    {"keys": "vit", "pause": 1.6},
+    {"keys": "<Esc>", "pause": 0.5},
+    {"keys": "vat", "pause": 1.6},
+    {"keys": "<Esc>", "pause": 0.5}
+  ],
+  "expect": ["First paragraph"]
+}
+-->
+![to/tag-blocks](media/to-tag-blocks.gif)
 
 ---

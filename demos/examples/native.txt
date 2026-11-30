@@ -1,0 +1,10 @@
+this is_a "weird" example.with.dots
+
+First sentence. Second sentence with, commas. Third!
+
+Paragraph one is here and keeps going.
+
+Paragraph two is here.
+
+name = "hello world"
+path = '/usr/local/bin'

@@ -208,7 +208,17 @@ later(function()
     modes = {
       char = { enabled = false },
     },
+    -- one match needs no label: jump as soon as the pattern is unambiguous
+    jump = { autojump = true },
   }
+  -- Flash draws its labels with FlashLabel, which neither flash nor the
+  -- colorscheme defines: an undefined group means the label is painted in the
+  -- text colour, i.e. invisible. Link it to the search highlight.
+  local flash_label = function()
+    vim.api.nvim_set_hl(0, 'FlashLabel', { link = 'IncSearch' })
+  end
+  flash_label()
+  vim.api.nvim_create_autocmd('ColorScheme', { callback = flash_label, desc = 'Keep FlashLabel visible' })
   vim.keymap.set({ 'n', 'x', 'o' }, '<leader>s', function()
     require('flash').jump()
   end, { desc = 'Flash Jump' })

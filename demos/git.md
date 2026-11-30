@@ -3,6 +3,9 @@
 > Open this file in Neovim, set filetype, and follow along:
 > `:set ft=markdown`
 >
+> **Sample repo**: the demos edit a throwaway clone of `folke/flash.nvim`, so the
+> hunks below are real changes to real code.
+
 > Press `<Space>` and wait — mini.clue shows `<Leader>g` = `+Git`.
 
 ---
@@ -48,11 +51,50 @@ your edits, `]h` takes you straight to each change in order. Before committing,
 quickly review every hunk with `]h` `]h` `]h` — you'll never miss a stray edit
 or debug print again.
 
+<!--DEMO
+{
+  "name": "git/hunks",
+  "file": "lua/flash/init.lua",
+  "cwd": "work/gitdemo",
+  "prep": [
+    "test -d work/gitdemo || git clone -q --depth 1 https://github.com/folke/flash.nvim work/gitdemo",
+    "sed -i '1i -- edited by the demo' work/gitdemo/lua/flash/init.lua",
+    "sed -i '$a function M.demo_extra() return 1 end' work/gitdemo/lua/flash/init.lua"
+  ],
+  "steps": [
+    {"keys": "]h", "pause": 2.0},
+    {"keys": "]h", "pause": 2.0},
+    {"keys": "]h", "pause": 2.0}
+  ],
+  "expect": ["flash"]
+}
+-->
+![git/hunks](media/git-hunks.gif)
+
 ### mini.diff Hunk Actions
 
 | Key | Action |
 |-----|--------|
 | `<Leader>tg` | Toggle inline diff overlay (`mini.diff`) |
+
+<!--DEMO
+{
+  "name": "git/overlay",
+  "file": "lua/flash/init.lua",
+  "cwd": "work/gitdemo",
+  "prep": [
+    "test -d work/gitdemo || git clone -q --depth 1 https://github.com/folke/flash.nvim work/gitdemo",
+    "sed -i '1i -- edited by the demo' work/gitdemo/lua/flash/init.lua",
+    "sed -i '$a function M.demo_extra() return 1 end' work/gitdemo/lua/flash/init.lua"
+  ],
+  "steps": [
+    {"keys": "<Leader>tg", "pause": 2.5},
+    {"keys": "<Leader>tg", "pause": 1.8}
+  ],
+  "expect": ["flash"]
+}
+-->
+![git/overlay](media/git-overlay.gif)
 
 ---
 
@@ -70,14 +112,23 @@ Press `<Leader>fs` to open.
 
 <!--DEMO
 {
+  "name": "git/fs",
+  "file": "lua/flash/init.lua",
+  "cwd": "work/gitdemo",
+  "prep": [
+    "test -d work/gitdemo || git clone -q --depth 1 https://github.com/folke/flash.nvim work/gitdemo",
+    "sed -i '1i -- edited by the demo' work/gitdemo/lua/flash/init.lua",
+    "sed -i '$a function M.demo_extra() return 1 end' work/gitdemo/lua/flash/init.lua"
+  ],
   "steps": [
-    {"desc": "Open git status", "keys": "<Leader>fs", "pause": 2.0},
-    {"desc": "Navigate to a file", "keys": "<C-n><C-n>", "pause": 1.0},
-    {"desc": "Toggle stage/unstage with Tab", "keys": "<Tab>", "pause": 1.0},
-    {"desc": "Close", "keys": "<Esc>", "pause": 0.5}
-  ]
+    {"keys": "<Leader>fs", "pause": 3.0},
+    {"keys": "<C-n>", "pause": 1.2},
+    {"keys": "<Esc>", "pause": 1.0}
+  ],
+  "expect": ["Git"]
 }
 -->
+![git/fs](media/git-fs.gif)
 
 ---
 
@@ -87,6 +138,26 @@ List all files tracked by Git in the current repository. Useful for jumping to
 any file in the project without navigating the directory tree.
 
 Press `<Leader>fG`, type to filter, `<CR>` to open.
+
+<!--DEMO
+{
+  "name": "git/fG",
+  "file": "lua/flash/init.lua",
+  "cwd": "work/gitdemo",
+  "prep": [
+    "test -d work/gitdemo || git clone -q --depth 1 https://github.com/folke/flash.nvim work/gitdemo",
+    "sed -i '1i -- edited by the demo' work/gitdemo/lua/flash/init.lua",
+    "sed -i '$a function M.demo_extra() return 1 end' work/gitdemo/lua/flash/init.lua"
+  ],
+  "steps": [
+    {"keys": "<Leader>fG", "pause": 2.5},
+    {"keys": "plugin", "pause": 2.2},
+    {"keys": "<Esc>", "pause": 1.0}
+  ],
+  "expect": ["Git Files"]
+}
+-->
+![git/fG](media/git-fG.gif)
 
 ---
 
