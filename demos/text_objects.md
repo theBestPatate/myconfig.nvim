@@ -307,32 +307,7 @@ Exercises:
 
 ---
 
-## 3. Argument swap -> `<leader>a` / `<leader>A`
-
-Swap the function argument under (or nearest to) the cursor with the
-next or previous argument. Works on both function definitions and calls.
-
-- `<leader>a` -> swap current argument with the **next** one
-- `<leader>A` -> swap current argument with the **previous** one
-
-The implementation finds the nearest `@parameter.inner` node if the cursor
-isn't directly on one -> more forgiving than the treesitter-textobjects swap.
-
-```python
-def connect(host, port, user, password, timeout=30):
-    pass
-
-connect("db.local", 5432, "admin", "secret", timeout=10)
-```
-
-Exercises:
-- Cursor on `port` in the definition. Press `<leader>a` -> `port` and `user` swap.
-- Cursor anywhere between `5432` and `"admin"`. Press `<leader>a` -> still works.
-- Press `<leader>A` after a swap to swap back.
-
----
-
-## 4. Vim native text-objects
+## 3. Vim native text-objects
 
 These are built into Neovim — no treesitter required. Same operator-pending / visual mode rules apply.
 
@@ -421,7 +396,3 @@ Exercises:
 > on any filetype. 
 
 ---
-
-## 5. Working inside code blocks -> `:CodeBlockEdit`
-
-I will be updating this section soon. I still need more work on CodeBlockEdit.

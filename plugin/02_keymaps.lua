@@ -109,7 +109,6 @@ end, 'Spell language (en/fr)')
 -- ==========================================================================
 --  Open
 -- ==========================================================================
-nmap_leader('oc', '<Cmd>CodeBlockEdit<CR>', 'Code block')
 nmap_leader('of', function()
   local file = vim.fn.expand '<cfile>'
   if file == '' then

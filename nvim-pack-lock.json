@@ -60,10 +60,6 @@
       "rev": "b73018b75affd13fa38e2fc94ef753b465f770d7",
       "src": "https://github.com/stevearc/oil.nvim"
     },
-    "swapping_potato": {
-      "rev": "af3b4ddf43ac6066abad6237fcc85478410b9547",
-      "src": "https://github.com/theBestPatate/swapping_potato"
-    },
     "zen-mode": {
       "rev": "8564ce6d29ec7554eb9df578efa882d33b3c23a7",
       "src": "https://github.com/folke/zen-mode.nvim"

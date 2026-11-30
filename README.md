@@ -155,9 +155,7 @@ Work in **visual** (`v`, `V`) and **operator-pending** (`d`, `c`, `y`, ...) mode
 | Key | Action |
 |-----|--------|
 | `[p` / `]p` | Paste above / below |
-| `<Leader>oc` | Edit injected code block in dedicated buffer (CodeBlockEdit) |
 | `<Leader>of` | Open file/directory under cursor |
-| `<Leader>a` / `<Leader>A` | Swap argument left / right (swapping-potato) |
 
 ---
 
@@ -168,7 +166,6 @@ Work in **visual** (`v`, `V`) and **operator-pending** (`d`, `c`, `y`, ...) mode
 | [mini.nvim](https://github.com/nvim-mini/mini.nvim) | Core framework — icons, tabline, completion, pairs, comment, clue, diff, notify, indentscope, bufremove, misc |
 | [chilling-potato](https://github.com/theBestPatate/chilling_potato) | Colorscheme |
 | [catppuccin](https://github.com/catppuccin/nvim) | Alternative colorscheme (installed, not active) |
-| [swapping_potato](https://github.com/theBestPatate/swapping_potato) | Argument swapping (`<Leader>a` / `<Leader>A`) |
 | [markview.nvim](https://github.com/OXY2DEV/markview.nvim) | Live markdown preview (`<Leader>tm`) |
 | [nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter) | Syntax highlighting, folds, indentation |
 | [nvim-treesitter-textobjects](https://github.com/nvim-treesitter/nvim-treesitter-textobjects) | Select, move, swap code by structure |

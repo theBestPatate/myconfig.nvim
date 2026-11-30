@@ -111,37 +111,7 @@ to re-enable, save — it snaps back.
 
 ---
 
-## 4. Arguments Swap — `)` / `(` and `<Leader>a` / `<Leader>A`
-
-Swap the argument under cursor with the next or previous one. Works anywhere
-inside a function call or definition — cursor just needs to be on a parameter.
-
-| Key | Action |
-|-----|--------|
-| `)` | Swap with next argument (right) |
-| `(` | Swap with previous argument (left) |
-| `<Leader>a` | Swap with next argument (right) |
-| `<Leader>A` | Swap with previous argument (left) |
-
-**How it works**: Uses treesitter to identify the parameter node under cursor,
-then swaps it with the adjacent one. Stays in normal mode — no insert mode
-involved.
-
-**Try it**: Open `demos/examples/args_demo.lua`, place cursor on `"localhost"`,
-press `)` — it swaps with `5432`. Press `(` to swap back.
-
-<!--DEMO
-{
-  "steps": [
-    {"desc": "Swap arg right: 'localhost' ↔ 5432", "keys": "/localhost<CR>)", "pause": 2.0},
-    {"desc": "Swap arg left: undo", "keys": "(", "pause": 1.0}
-  ]
-}
--->
-
----
-
-## 5. Auto-pairs — `mini.pairs`
+## 4. Auto-pairs — `mini.pairs`
 
 Brackets, quotes, and parentheses auto-close. Press `<BS>` inside an
 empty pair to delete both characters.
@@ -179,10 +149,3 @@ Press `<BS>` inside the empty braces to delete both at once.
 |-----|--------|
 | `tf` | Toggle autoformat (buffer) |
 | `tF` | Toggle autoformat (global) |
-
-### Arguments
-
-| Key | Action |
-|-----|--------|
-| `)` / `<Leader>a` | Swap with next argument |
-| `(` / `<Leader>A` | Swap with previous argument |
