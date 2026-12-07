@@ -60,6 +60,10 @@
       "rev": "b73018b75affd13fa38e2fc94ef753b465f770d7",
       "src": "https://github.com/stevearc/oil.nvim"
     },
+    "squarejump.nvim": {
+      "rev": "e8c408998b28f058732da160057f800077fa68d5",
+      "src": "git@github.com:theBestPatate/squarejump.nvim.git"
+    },
     "zen-mode": {
       "rev": "8564ce6d29ec7554eb9df578efa882d33b3c23a7",
       "src": "https://github.com/folke/zen-mode.nvim"

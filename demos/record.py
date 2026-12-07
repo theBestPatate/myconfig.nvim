@@ -42,7 +42,6 @@ REPO = Path(__file__).resolve().parent.parent
 MEDIA = REPO / "demos" / "media"
 SANDBOX = Path("/tmp/nvim-demo")
 DATA = Path(os.environ.get("NVIM_DATA", Path.home() / ".local/share/nvim"))
-TARGETS = Path(os.environ.get("TARGETS_REPO", Path.home() / "repos/targets.nvim"))
 COLS, ROWS = 100, 28
 
 BLOCK_RE = re.compile(r"<!--DEMO\s*(\{.*?\})\s*-->", re.S)
@@ -61,7 +60,6 @@ def reexec_in_sandbox() -> None:
         "--dev-bind", "/", "/",
         "--tmpfs", "/tmp",
         "--bind", str(REPO), f"{SANDBOX}/home/.config/nvim",
-        "--bind", str(TARGETS), f"{SANDBOX}/home/repos/targets.nvim",
         "--bind", str(DATA), f"{SANDBOX}/data/nvim",
         "--dir", f"{SANDBOX}/home",
         "--dir", f"{SANDBOX}/state",

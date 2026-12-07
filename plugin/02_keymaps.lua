@@ -42,6 +42,15 @@ Config.leader_group_clues = {
 nmap('[p', '<Cmd>exe "iput! " . v:register<CR>', 'Paste Above')
 nmap(']p', '<Cmd>exe "iput "  . v:register<CR>', 'Paste Below')
 
+-- squarejump.nvim itself, from upstream. ssh rather than https: the repo is
+-- private and git has no credential helper here, so an https clone would only
+-- stop to ask. This is the only copy on the runtimepath.
+later(function()
+  vim.pack.add {
+    { src = 'git@github.com:theBestPatate/squarejump.nvim.git', name = 'squarejump.nvim' },
+  }
+end)
+
 -- ==========================================================================
 --  Buffers
 -- ==========================================================================
