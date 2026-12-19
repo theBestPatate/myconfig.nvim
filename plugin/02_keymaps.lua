@@ -39,8 +39,41 @@ Config.leader_group_clues = {
 -- ==========================================================================
 --  General
 -- ==========================================================================
-nmap('[p', '<Cmd>exe "iput! " . v:register<CR>', 'Paste Above')
-nmap(']p', '<Cmd>exe "iput "  . v:register<CR>', 'Paste Below')
+-- `]` and `[` are the squarejump overlay (hunks, diagnostics, quickfix,
+-- location list): it labels them and you type the letter, `]` walking forward
+-- and `[` walking back. The `]x` and `[x` motions it replaces are gone on
+-- purpose -- while ANY `]x` or `[x` mapping exists, Vim waits `timeoutlen`
+-- for it before running the bare key, which makes the overlay feel dead.
+-- Nothing is spared on either side: `[p`, `[i`, `[h` and `[<Space>` cost
+-- exactly what `]h` and `]d` would.
+-- The two overlay keys are spared; everything else starting with
+-- `]` or `[` goes, or Vim would wait `timeoutlen` on the bare key.
+local KEEP = { [']'] = true, ['['] = true }
+
+local function clear_bracket_mappings()
+  for _, m in ipairs(vim.api.nvim_get_keymap 'n') do
+    local first = m.lhs:sub(1, 1)
+    if (first == ']' or first == '[') and not KEEP[m.lhs] then
+      pcall(vim.keymap.del, 'n', m.lhs)
+    end
+  end
+  for _, m in ipairs(vim.api.nvim_buf_get_keymap(0, 'n')) do
+    local first = m.lhs:sub(1, 1)
+    if (first == ']' or first == '[') and not KEEP[m.lhs] then
+      pcall(vim.keymap.del, 'n', m.lhs, { buffer = 0 })
+    end
+  end
+end
+clear_bracket_mappings()
+nmap(']', function()
+  require('squarejump').open()
+end, 'Label jump targets')
+nmap('[', function()
+  require('squarejump').open { dir = 'prev' }
+end, 'Label jump targets, backwards')
+-- VimEnter covers the mappings made during startup, BufWinEnter/BufEnter cover
+-- the ones a runtime plugin (matchit maps ]% lazily) adds when a buffer is shown.
+Config.new_autocmd({ 'VimEnter', 'BufWinEnter', 'BufEnter' }, nil, clear_bracket_mappings, 'Drop leftover ] and [ mappings')
 
 -- squarejump.nvim itself, from upstream. ssh rather than https: the repo is
 -- private and git has no credential helper here, so an https clone would only
@@ -170,28 +203,6 @@ do
     end
   end, 'Workspace symbols')
 end
-
--- ==========================================================================
---  Git hunk navigation
--- ==========================================================================
-nmap(']h', function()
-  if vim.wo.diff then
-    return ']h'
-  end
-  vim.schedule(function()
-    require('mini.diff').next_hunk()
-  end)
-  return '<Ignore>'
-end, 'Next git hunk')
-nmap('[h', function()
-  if vim.wo.diff then
-    return '[h'
-  end
-  vim.schedule(function()
-    require('mini.diff').prev_hunk()
-  end)
-  return '<Ignore>'
-end, 'Previous git hunk')
 
 -- ==========================================================================
 --  Readline-like shortcuts in insert mode

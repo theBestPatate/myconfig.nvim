@@ -5,6 +5,9 @@ later(function()
     view = {
       signs = { add = '▎', change = '▎', delete = '▁' },
     },
+    -- no `]h`/`]H` from mini.diff: `]` is the squarejump overlay, and any
+    -- `]`-prefixed mapping makes Vim wait timeoutlen before running it.
+    mappings = { goto_first = '', goto_last = '', goto_next = '', goto_prev = '' },
   }
 
   -- Gutter sign colors using chilling potato's strongest accents

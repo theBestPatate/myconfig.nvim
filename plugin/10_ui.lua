@@ -83,15 +83,15 @@ later(function()
       miniclue.gen_clues.g(),
       miniclue.gen_clues.marks(),
       miniclue.gen_clues.registers(),
-      miniclue.gen_clues.square_brackets(),
       miniclue.gen_clues.windows { submode_resize = true },
       miniclue.gen_clues.z(),
     },
+    -- `]` and `[` are deliberately absent: `],[` labels every hunk, diagnostic,
+    -- quickfix and location-list target directly, so the clue window had nothing
+    -- to add and only made `]` wait for timeoutlen before the mapping resolved.
     triggers = {
       { mode = { 'n', 'x' }, keys = '<Leader>' },
       { mode = 'n', keys = '\\' },
-      { mode = { 'n', 'x' }, keys = '[' },
-      { mode = { 'n', 'x' }, keys = ']' },
       { mode = 'i', keys = '<C-x>' },
       { mode = { 'n', 'x' }, keys = 'g' },
       { mode = { 'n', 'x' }, keys = "'" },
@@ -105,5 +105,5 @@ later(function()
 end)
 later(function()
   -- Visualize and work with indent scope (the animated vertical line)
-  require('mini.indentscope').setup()
+  require('mini.indentscope').setup { mappings = { goto_top = '', goto_bottom = '' } }
 end)
