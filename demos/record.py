@@ -202,6 +202,75 @@ def clone_repos(blocks: list[dict]) -> None:
         )
 
 
+# ---------------------------------------------------------------- trim
+
+ENTER = "\x1b[?1049h"
+LEAVE = "\x1b[?1049l"
+
+
+def trim_cast(path: Path) -> None:
+    """Drop the shell prompt, the typed command and the exit sequence.
+
+    A recording runs from "start the shell, type nvim, ... , :qa!, exit", so
+    most of it is shell. Keep the span where the full-screen program owns the
+    terminal -- from the alternate-screen switch on to the one that gives it
+    back, or for shell demos from the screen clear after the PS1 set-up to the
+    trailing exit -- and rebase the clock to 0. A cast that is already trimmed
+    has no matching end event and is left alone, so this is idempotent.
+    """
+    lines = [line for line in path.read_text().splitlines() if line.strip()]
+    if not lines:
+        return
+    header = json.loads(lines[0])
+    events = []
+    for line in lines[1:]:
+        try:
+            event = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        if isinstance(event, list) and len(event) >= 3:
+            events.append(event)
+    if not events:
+        return
+
+    total = events[-1][0] or 1.0
+    start = next((i for i, e in enumerate(events) if ENTER in e[2]), None)
+    if start is not None:
+        stop = next((i for i, e in enumerate(events) if i > start and LEAVE in e[2]), None)
+        if stop is None:
+            return
+    else:
+        clears = [
+            i
+            for i, e in enumerate(events)
+            if e[0] <= max(5.0, total * 0.25) and ("\x1b[H\x1b[J" in e[2] or "\x1b[2J" in e[2])
+        ]
+        exits = [
+            i
+            for i, e in enumerate(events)
+            if e[0] >= total * 0.7 and e[2].lstrip().startswith("exit")
+        ]
+        if not clears and not exits:
+            return
+        start = clears[-1] if clears else 0
+        stop = exits[0] if exits else len(events)
+
+    kept = events[start:stop]
+    # drop the shell prefix inside the first kept event, keep its timestamp
+    t0 = kept[0][0]
+    head = kept[0][2]
+    if ENTER in head:
+        kept[0] = [t0, kept[0][1], head[head.index(ENTER) :]]
+    out = []
+    for event in kept:
+        out.append([round(max(0.0, event[0] - t0), 3), event[1], event[2]])
+
+    with path.open("w") as fh:
+        fh.write(json.dumps(header) + "\n")
+        for event in out:
+            fh.write(json.dumps(event) + "\n")
+
+
 def record(block: dict) -> Path:
     from uuid import uuid4
 
@@ -249,6 +318,7 @@ def record(block: dict) -> Path:
             break
         last = size
         time.sleep(0.1)
+    trim_cast(out)
     return out
 
 
