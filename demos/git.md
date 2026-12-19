@@ -18,7 +18,7 @@
 
 A **hunk** is a contiguous block of changed lines in a file — the same thing you
 see in `git diff` output. If you edited 3 separate functions in a file, you have
-3 hunks. Gitsigns lets you jump between them instantly.
+3 hunks. mini.diff lets you jump between them instantly.
 
 ```
   10  def unchanged_function():         ← unchanged code
@@ -36,20 +36,31 @@ _ 20      pass                           │ hunk #3 (deletion)
   22  def other_unchanged():            ← unchanged code
 ```
 
-### `]h` / `[h` — Jump Between Hunks
+### `]` / `[` — Jump To Any Target
 
 | Key | Action |
 |-----|--------|
-| `]h` | Jump to the **next** hunk below the cursor |
-| `[h` | Jump to the **previous** hunk above the cursor |
+| `]` | Label every jump target and jump to the one you type, walking forward |
+| `[` | Same, walking backward |
+| `<CR>` | Nearest target in the walk direction |
+| `<Esc>` | Cancel |
 
-Mnemonic: `]` = forward, `[` = backward, `h` = **h**unk (same pattern as `]d` for
-diagnostics, `]m` for functions).
+The overlay labels `mini.diff` hunks, diagnostics, quickfix entries and
+location-list items — each on a virtual line above the target. The nearest
+target of each kind takes that kind's letter (`h` hunk, `d` diagnostic, `q`
+quickfix, `l` location list), so `]h` walks the hunks one press at a time and
+`[h` walks them back, wrapping at the ends of the file. Every other target takes
+a letter from the pool. Nothing is searched: the targets come from state Neovim
+already holds.
+
+The `]x` and `[x` motions it replaces (`]h` `]H` `[h` `[H`, `]d` `]D`, ...) are
+gone on purpose — while any `]`- or `[`-prefixed mapping exists, Vim waits
+`timeoutlen` on the bare key before the overlay opens.
 
 **Why this is useful**: Instead of scrolling through a long file hunting for
-your edits, `]h` takes you straight to each change in order. Before committing,
-quickly review every hunk with `]h` `]h` `]h` — you'll never miss a stray edit
-or debug print again.
+your edits, `]` then `h` takes you straight to each change in order. Before
+committing, quickly review every hunk with `]h` `]h` `]h` — you'll never miss a
+stray edit or debug print again.
 
 <!--DEMO
 {
@@ -62,9 +73,12 @@ or debug print again.
     "sed -i '$a function M.demo_extra() return 1 end' work/gitdemo/lua/flash/init.lua"
   ],
   "steps": [
-    {"keys": "]h", "pause": 2.0},
-    {"keys": "]h", "pause": 2.0},
-    {"keys": "]h", "pause": 2.0}
+    {"keys": "]", "pause": 2.0},
+    {"keys": "h", "pause": 2.0},
+    {"keys": "]", "pause": 2.0},
+    {"keys": "h", "pause": 2.0},
+    {"keys": "]", "pause": 2.0},
+    {"keys": "h", "pause": 2.0}
   ],
   "expect": ["flash"]
 }
@@ -165,7 +179,7 @@ Press `<Leader>fG`, type to filter, `<CR>` to open.
 
 | Key | Action |
 |-----|--------|
-| `]h` / `[h` | Next / previous git hunk |
+| `]` / `[` | Label every jump target (hunks, diagnostics, quickfix) and jump to one; `]` forward, `[` back |
 | `<Leader>tg` | Toggle diff overlay |
 | `<Leader>fs` | Git status (fzf-lua, `<Tab>` to stage) |
 | `<Leader>fG` | Git-tracked files (fzf-lua) |
