@@ -10,6 +10,18 @@ git clone git@github.com:theBestPatate/myconfig.nvim.git ~/.config/nvim
 nvim
 ```
 
+Or clone it anywhere and install with make:
+
+```bash
+git clone git@github.com:theBestPatate/myconfig.nvim.git ~/repos/myconfig.nvim
+make -C ~/repos/myconfig.nvim install
+```
+
+`make install` backs up the deployed `~/.config/nvim` to
+`~/.local/share/nvim/backups/nvim.<timestamp>.bak` before replacing it. `make backup`
+backs up without installing. Inside `~/.config/nvim` there is nothing to copy and
+nothing to back up, so `make install` leaves both alone.
+
 The first launch installs all plugins automatically. Subsequent launches are fast.
 
 > **Requirements**: Neovim ≥ 0.12, Git, and a [Nerd Font](https://www.nerdfonts.com/) for icons.

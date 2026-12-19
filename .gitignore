@@ -5,6 +5,7 @@
 !.gitignore
 !.luarc.json
 !.stylua.toml
+!Makefile
 !README.md
 !init.lua
 !nvim-pack-lock.json
