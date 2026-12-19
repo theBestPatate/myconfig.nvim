@@ -125,7 +125,7 @@ Leader key is `<Space>`.
 
 | Key | Action |
 |-----|--------|
-| `]h` / `[h` | Next / previous git hunk (mini.diff) |
+| `]` / `[` | Label every jump target — hunks, diagnostics, quickfix — and jump to the one you type; `]` walks forward, `[` back |
 | `<Leader>tg` | Toggle diff overlay |
 
 ### Flash — `<Leader>s` (fast in-buffer navigation)
@@ -154,7 +154,7 @@ Work in **visual** (`v`, `V`) and **operator-pending** (`d`, `c`, `y`, ...) mode
 
 | Key | Action |
 |-----|--------|
-| `[p` / `]p` | Paste above / below |
+| `]p` / `[p` | Paste below / above — both unbound: `]` and `[` open the overlay |
 | `<Leader>of` | Open file/directory under cursor |
 
 ---
@@ -173,6 +173,7 @@ Work in **visual** (`v`, `V`) and **operator-pending** (`d`, `c`, `y`, ...) mode
 | [flash.nvim](https://github.com/folke/flash.nvim) | Fast in-buffer navigation with labels |
 | [fzf-lua](https://github.com/ibhagwan/fzf-lua) | Fuzzy finder, live grep, buffer switcher, git status |
 | [mini.diff](https://github.com/nvim-mini/mini.nvim) | Git diff overlay and hunk navigation |
+| [squarejump.nvim](https://github.com/theBestPatate/squarejump.nvim) | Labels every jump target on `]` and `[` |
 | [nvim-surround](https://github.com/kylechui/nvim-surround) | Surround operations (add, change, delete) |
 | [mason.nvim](https://github.com/mason-org/mason.nvim) | LSP server installer |
 | [nvim-lspconfig](https://github.com/neovim/nvim-lspconfig) | LSP server configurations |
